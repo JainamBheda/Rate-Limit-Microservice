@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: rate-limit-service
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+
+rate-limit:
+  default-capacity: ${RATE_LIMIT_CAPACITY:100}
+  default-refill-rate: ${RATE_LIMIT_REFILL_RATE:10}
+  key-ttl-seconds: ${RATE_LIMIT_KEY_TTL_SECONDS:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.example.ratelimiter: INFO
